@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions - My Mood Diary</title>
+    <link rel="stylesheet" href="design.css">
+    <style>
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+        }
+
+        /* Mood Selector Section */
+        #mood-selector {
+            text-align: center;
+            padding: 40px;
+            background-color: #f0f3f5;
+            
+        }
+
+        #mood-selector h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .mood-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .mood-btn {
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .mood-btn.happy { background-color: #f9c11c; }
+        .mood-btn.sad { background-color: #03A9F4; }
+        .mood-btn.stressed { background-color: #F44336; }
+        .mood-btn.bored { background-color: #9E9E9E; }
+
+        .mood-btn:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        /* Suggestions Section */
+        #suggestions {
+            padding: 40px;
+            text-align: center;
+        }
+
+        #suggestions-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 20px;
+        }
+
+        .suggestion-item {
+            width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .suggestion-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="D:\Study\HTML\Programming\Project\homepage.html"><img src="D:\Study\HTML\Programming\Project\Logo MMD.png" id="logo" alt=""></a>
+        <h1 class="items">Suggestions for You</h1>
+        <p class="items">Get personalized recommendations to improve your mood</p>
+    </header>
+    <div>                               
+        <ul id="navbar">
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="active" href="suggestion.html">Support</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Mood Selector -->
+    <section id="mood-selector">
+        <h2>What's Your Current Mood?</h2>
+        <div class="mood-options">
+            <button class="mood-btn happy">😊 Happy</button>
+            <button class="mood-btn sad">😔 Sad</button>
+            <button class="mood-btn stressed">😟 Stressed</button>
+            <button class="mood-btn bored">😑 Bored</button>
+        </div>
+    </section>
+
+    <!-- Suggestions Section -->
+    <section id="suggestions">
+        <h2>Here are Some Suggestions for You:</h2>
+        <div id="suggestions-container">
+            <!-- Suggestions will dynamically appear here based on the selected mood -->
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Mood Diary. All Rights Reserved.</p>
+        <p class="footer-links"><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-and-conditions.html">Terms & Conditions</a> | <a href="D:\Study\HTML\Programming\Project\Contact.html">Contact Us</a></p>
+    </footer>
+
+    <!-- Embedded JavaScript for Dynamic Content -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const suggestionsContainer = document.getElementById('suggestions-container');
+            const moodButtons = document.querySelectorAll('.mood-btn');
+
+            // Suggestions based on mood
+            const suggestions = {
+                happy: [
+                    { type: 'video', title: 'Feel Good Music', url: 'https://example.com/happy-music', image: 'happy_music.jpg' },
+                    { type: 'quote', title: 'Inspirational Quote', text: 'Happiness is not by chance, but by choice.' },
+                ],
+                sad: [
+                    { type: 'game', title: 'Fun Puzzle Game', url: 'https://example.com/fun-game', image: 'puzzle_game.jpg' },
+                    { type: 'video', title: 'Motivational Speech', url: 'https://example.com/motivational-speech', image: 'motivational_speech.jpg' },
+                ],
+                stressed: [
+                    { type: 'video', title: 'Relaxing Meditation', url: 'https://example.com/meditation', image: 'meditation_video.jpg' },
+                    { type: 'quote', title: 'Calming Quote', text: 'Keep calm and breathe.' },
+                ],
+                bored: [
+                    { type: 'video', title: 'Funny Cat Videos', url: 'https://example.com/funny-cats', image: 'funny_cats.jpg' },
+                    { type: 'game', title: 'Trivia Challenge', url: 'https://example.com/trivia-game', image: 'trivia_game.jpg' },
+                ]
+            };
+
+            // Function to render suggestions based on selected mood
+            const renderSuggestions = (mood) => {
+                suggestionsContainer.innerHTML = ''; // Clear previous suggestions
+                const moodSuggestions = suggestions[mood];
+
+                moodSuggestions.forEach(suggestion => {
+                    const suggestionDiv = document.createElement('div');
+                    suggestionDiv.classList.add('suggestion-item');
+
+                    if (suggestion.type === 'video' || suggestion.type === 'game') {
+                        suggestionDiv.innerHTML = `
+                            <img src="${suggestion.image}" alt="${suggestion.title}">
+                            <h3>${suggestion.title}</h3>
+                            <a href="${suggestion.url}" target="_blank">Check it out</a>
+                        `;
+                    } else if (suggestion.type === 'quote') {
+                        suggestionDiv.innerHTML = `
+                            <h3>${suggestion.title}</h3>
+                            <p>"${suggestion.text}"</p>
+                        `;
+                    }
+                    suggestionsContainer.appendChild(suggestionDiv);
+                });
+            };
+
+            // Add event listeners to mood buttons
+            moodButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const selectedMood = button.classList[1];
+                    renderSuggestions(selectedMood);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

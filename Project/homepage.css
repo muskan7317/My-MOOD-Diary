@@ -1,0 +1,307 @@
+body {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    background-color: #e2e2fb;
+    margin: 0;
+    padding: 0;
+    }
+    
+  #header{
+    display: flex; /* Aligns elements in a row */
+    align-items: center; /* Vertically centers the items */
+    justify-content: space-between;
+    padding:2px 60px;
+    background-color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.162);
+    height: 95px;
+    position: fixed; /* Fixes the header to the top */
+    width: 100%; /* Ensures the header takes the full width of the page */
+    top: 0; /* Positions the header at the top */
+    z-index: 1000;
+  } 
+  
+  .header-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #logo{
+    width: 95px;
+    height: 85px;
+    padding-left: 5px;
+  }
+  
+  /* Navigation Menu */
+  #navbar{
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centers the menu */
+  }
+    
+  #navbar li{
+    list-style: none;
+    padding: 0 30px;
+    position: relative;
+  }
+  
+  #navbar li a{
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600px;
+    color: black;
+    transition: 0.3 ease;
+  }
+  
+  #navbar li a:hover,
+  #navbar li a.active {
+    color: #6161b7;
+  }
+  
+  #navbar li a.active::after,
+  #navbar li a:hover::after {
+    content: "";
+    width: 50%;
+    height: 3px;
+    background-color: #6161b7;
+    position: absolute;
+    bottom: -4px;
+    left: 28px;
+  }
+  
+  .register {
+    border-style: none;
+    background-color: #7070c1;
+    border-radius: 4px;
+    height: 35px; 
+    width: 120px;
+    color: white;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+  }
+  
+  #detail {
+    padding: 0px 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: 90vh;
+  }
+  
+  /* Adjust heading font and reduce space between heading and paragraphs */
+  #detail h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 60px;
+    margin-bottom: 10px; /* Reduce space below the heading */
+  }
+  
+  #detail p {
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 22px;
+    margin-bottom: 10px; /* Reduce space between paragraphs */
+  }
+  
+  #join-email-section {
+    display: flex; /* Aligns button and email in one line */
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Space between button and email */
+    margin-top: 8px;
+  }
+  
+  .join-now-btn {
+    background-color: #ff66a6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  
+  .email {
+    font-size: 12px;
+  }
+  
+  /* Flexbox for Avatars, Entries Count, and Ratings */
+  #entries-ratings-section {
+    display: flex;
+    justify-content: center; /* Align avatars, entries count, and ratings in one line */
+    align-items: center;
+    gap: 40px; /* Space between avatars, entries count, and ratings */
+    margin-top: 20px;
+  }
+  
+  .avatars {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .avatars img {
+    border-radius: 100%;
+    width: 45px; /* Increase the size of the avatars */
+    margin-right: -10px; /* Overlapping effect for avatars */
+    border: 5px solid white;
+  }
+  
+  .entries-count, .ratings {
+    text-align: center;
+    font-size: 14px; /* Set font size for both */
+  }
+  
+  /* Star size and spacing adjustments */
+  .stars {
+    color: #ffd700;
+    font-size: 25px; /* Increase the size of the stars */
+    letter-spacing: -2px; /* Reduce the space between stars */
+    margin-top: 0px; /* Ensure no space between stars and ratings */
+    line-height: 1; /* Reduce the space between the stars and ratings text */
+    padding-top: 0px; /* Eliminate any padding above stars */
+  }
+  
+  .stars span:nth-child(5) {
+    color: #ccc; /* Half-star effect */
+  }
+  
+  /* Further reduce the gap between stars and text */
+  .ratings {
+    margin-top: -10px; /* Pull ratings closer to the avatars */
+  }
+  
+  #handimg{
+    height: 570px;
+    width: 390px;
+    position: absolute;
+    left: 1000px;
+    bottom: 20px;
+    border-radius: 10px;
+    border: 5px solid grey;
+  }
+  
+  .features {
+    text-align: center;
+    padding: 4.5rem;
+    background-color: white;
+  }
+  
+  .features h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .features-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; /* Evenly space the cards */
+    gap: 20px; /* Add space between the cards */
+  }
+  
+  .feature-item {
+    width: 250px; /* Set the width for each card */
+    height: 350px; /* Set the height for each card */
+    perspective: 1000px; /* For 3D flip effect */
+  }
+  
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+  
+  .feature-item:hover .card {
+    transform: rotateY(180deg);
+  }
+  
+  .front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .front img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover; /* Ensures the image covers the card without distortion */
+  }
+  
+  .back {
+    background-color:#8d8dc6;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+  }
+  
+  .back h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .back p {
+    font-size: 1rem;
+    color: #4a4a4a;
+  }
+  
+  .mood-tracker {
+    text-align: center;
+    padding: 5rem ;
+    background-color: white;
+    
+  }
+  
+  .mood-tracker h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .mood-options {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  
+  .mood-btn {
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    
+  }
+  
+  .mood-btn.happy { background-color: #f9c11c; }
+  .mood-btn.sad { background-color: #03A9F4; }
+  .mood-btn.stressed { background-color: #F44336; }
+  .mood-btn.neutral { background-color: #9E9E9E; }
+  
+  .mood-btn:hover {
+    background-color: #333;
+    color: white;
+  }
+  
+  .footer {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+  }
+  
+  .footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  
+  .footer-links a:hover {
+    color: #5959bc;
+  }

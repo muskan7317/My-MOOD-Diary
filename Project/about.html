@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>About Us - My Mood Diary</title>
+    <link rel="stylesheet" href="design.css">
+    <style> 
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #e2e2fb;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Section */
+header {
+    background-color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.162);
+    margin-bottom: 20px;
+    display: flex;     /* Aligns elements in a row */
+    flex-direction: column;
+    align-items: center; /* Vertically centers the items */
+    justify-content: center;
+    height: 20vh;
+    padding: 12px;
+    position: fixed; /* Fixes the header at the top */
+    top: 0; /* Positions the header at the very top of the page */
+    width: 100%; /* Makes the header span the entire width */
+    z-index: 1000;
+}
+
+.items {
+    margin: 8px;
+}
+
+#logo{
+    width:115px;
+    height: 105px;
+    position: absolute;
+    left: 20rem;
+}
+
+#navbar{
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centers the menu */
+    margin-top: 28vh;
+}
+
+#navbar li{
+    list-style: none;
+    padding: 0 30px;
+    position: relative;
+}
+
+#navbar li a{
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600px;
+    color: black;
+    transition: 0.3 ease;
+}
+
+#navbar li a:hover,
+#navbar li a.active {
+    color: #6161b7;
+}
+
+#navbar li a.active::after,
+#navbar li a:hover::after {
+    content: "";
+    width: 50%;
+    height: 3px;
+    background-color: #6161b7;
+    position: absolute;
+    bottom: -4px;
+    left: 28px;
+}        
+        
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 5px 0;
+    text-align: center;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.footer-links a:hover {
+    color: #5959bc;
+}
+        
+        h1, h2, h3 {
+            color: #333;
+            text-align: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6em;
+            text-align: center;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+
+        .feature {
+            flex: 1;
+            background-color: #fff;
+            margin: 0 15px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .feature img {
+            width: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* Why Section */
+        .why-us {
+            background-color: #F0F4F8;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+
+        .why-us p {
+            margin-bottom: 20px;
+        }
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .cta button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background-color: #6161b7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cta button:hover {
+            background-color: #8484c6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature {
+                margin-bottom: 30px;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <a href="D:\Study\HTML\Programming\Project\homepage.html"><img src="D:\Study\HTML\Programming\Project\Logo MMD.png" id="logo" alt=""></a>
+        <h1 class="items">Welcome to My Mood Diary</h1>
+        <p class="items">Your journey to emotional well-being begins here....</p>
+    </header>
+    <div>                               
+        <ul id="navbar">
+          <li><a href="homepage.html">Home</a></li>
+          <li><a class="active" href="about.html">About</a></li>
+          <li><a href="suggestion.html">Support</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+
+        <!-- Our Mission Section -->
+        <section class="mission">
+            <h2>Our Mission</h2>
+            <p>My Mood Diary is your personal space to document and analyze your emotions. Track your moods, add personalized diary entries, and reflect on your emotional patterns over time.</p>
+        </section>
+
+        <!-- Key Features Section -->
+        <section class="features">
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/50/000000/diary.png" alt="Diary Icon">
+                <h3>Mood-Based Diary Entries</h3>
+                <p>Record your daily moods and add photos or videos to express yourself more deeply.</p>
+            </div>
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/50/000000/pie-chart.png" alt="Pie Chart Icon">
+                <h3>Visual Mood Analysis</h3>
+                <p>Get insights with weekly, monthly, and annual mood reports presented as pie charts or bar graphs.</p>
+            </div>
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/50/000000/sun--v1.png" alt="Mood Boost Icon">
+                <h3>Uplifting Suggestions</h3>
+                <p>Receive fun games, motivational videos, and quotes to improve your mood.</p>
+            </div>
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/50/000000/lock.png" alt="Lock Icon">
+                <h3>Lock Private Entries</h3>
+                <p>Keep your most personal diary entries secure with our lock feature for extra privacy.</p>
+            </div>
+        </section>
+
+        <!-- Why Us Section -->
+        <section class="why-us">
+            <h2>Why Choose Virtual Mood Diary?</h2>
+            <p>Our platform is more than just a diary. It’s a place where you can gain emotional insights, find inspiration, and reflect on your journey. Whether you're seeking clarity or comfort, we provide tools and resources to support your emotional well-being.</p>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <h2>Join Us Today</h2>
+            <a href="D:\Study\HTML\Programming\Project\signin.html"><button>Create Your Diary</button></a>
+        </section>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+       <p>&copy; 2024 Mood Diary. All Rights Reserved.</p>
+       <p class="footer-links"><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-and-conditions.html">Terms & Conditions</a> | <a href="D:\Study\HTML\Programming\Project\Contact.html">Contact Us</a></p>
+    </footer>
+
+</body>
+</html>

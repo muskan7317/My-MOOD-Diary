@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="searchbar">
+        <form action="/submit">
+          <input id="sicon" type="image" src="D:\Chrome\search.png" alt="Submit">
+          <input type="text" id="search" placeholder="Search diary entry..." onkeyup="searchDiary()">
+        </form>
+      </div>
+
+      #sicon{
+        height: 14.7px;
+        width: 14.7px;
+        padding-left: 8px;
+        position: relative;
+        left: 8px;
+        top: 36px;
+      }
+      
+      #search{
+        border-style: none;
+        border-radius: 4px;
+        width: 250px;
+        height: 40px;
+        background-color: #f5f5f6;
+        padding-left: 50px;
+      }
+      
+      #searchbar{
+        padding-left: 5px;
+      }
+
+    <section class="entry-form">
+        <h2>New Diary Entry</h2>
+        <form id="diaryForm">
+          <label for="date">Date:</label>
+          <input type="date" id="date" required>
+    
+          <label for="mood">Mood:</label>
+          <select id="mood" required>
+            <option value="Happy">😊 Happy</option>
+            <option value="Sad">😢 Sad</option>
+            <option value="Excited">😃 Excited</option>
+            <option value="Anxious">😟 Anxious</option>
+          </select>
+    
+          <label for="entry">Diary Entry:</label>
+          <textarea id="entry" rows="5" required></textarea>
+    
+          <label for="image">Add Image:</label>
+          <input type="file" id="image" accept="image/*">
+    
+          <label for="video">Add Video:</label>
+          <input type="file" id="video" accept="video/*">
+    
+          <button type="submit">Save Entry</button>
+        </form>
+      
+      <!-- Mood Analytics Section -->
+      <section class="analytics">
+        <h2>Your Mood Analytics</h2>
+        <div>
+          <canvas id="barChart"></canvas>
+          <canvas id="pieChart"></canvas>
+        </div>
+      </section>
+    
+      <!-- Mood Advice Section -->
+      <section class="mood-advice">
+</body>
+</html>

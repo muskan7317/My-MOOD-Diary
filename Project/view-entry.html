@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diary Entry Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .entry-details {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .entry-details img, .entry-details video {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .back-button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #6a89cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #4a69bd;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 5px 0;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: #5959bc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="entry-details">
+        <h1 id="entryDate"></h1>
+        <h2 id="entryMood"></h2>
+        <p id="entryText"></p>
+        <img id="entryImage" style="display:none;">
+        <video id="entryVideo" controls style= "display:none;"></video>
+        <a class="back-button" href="diary-entry.html">Back to Diary</a>
+    </div>
+
+        <!-- Footer Section -->
+    <div class="footer">
+       <p>&copy; 2024 Mood Diary. All Rights Reserved.</p>
+       <p class="footer-links"><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-and-conditions.html">Terms & Conditions</a> | <a href="D:\Study\HTML\Programming\Project\Contact.html">Contact Us</a></p>
+    </div>
+
+    <script>
+        // Get query parameters from the URL
+        const params = new URLSearchParams(window.location.search);
+        const date = params.get('date');
+
+        // Retrieve diary entry data from localStorage
+        const entryData = JSON.parse(localStorage.getItem(date));
+
+        // Display diary entry details
+        if (entryData) {
+            document.getElementById('entryDate').innerText = `Date: ${entryData.date}`;
+            document.getElementById('entryMood').innerText = `Mood: ${entryData.mood}`;
+            document.getElementById('entryText').innerText = entryData.entry;
+
+            if (entryData.image) {
+                const img = document.getElementById('entryImage');
+                img.src = entryData.image;
+                img.style.display = 'block';
+            }
+
+            if (entryData.video) {
+                const video = document.getElementById('entryVideo');
+                video.src = entryData.video;
+                video.style.display = 'block';
+            }
+        } else {
+            document.querySelector('.entry-details').innerHTML = '<p>No entry found for this date.</p>';
+        }
+    </script>
+
+</body>
+</html>

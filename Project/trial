@@ -1,0 +1,128 @@
+<footer>
+  <p>&copy; 2024 My Mood Diary
+    <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a> | <a href="#">Contact Us</a>
+  </p>
+</footer>
+
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  background-color: #e2e2fb;
+  margin: 0;
+  padding: 0;
+}
+
+#container{background-color: white;
+display: flex; /* Aligns elements in a row */
+align-items: center; /* Vertically centers the items */
+box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.162);
+height: 90px;
+
+} 
+
+#logo{
+width: 95px;
+height: 85px;
+padding-left: 30px;}
+
+/* Navigation Menu */
+nav {
+  margin-top: 10px;
+}
+
+.nav-menu {
+  list-style-type: none;
+  padding: 30px;
+  margin: 0;
+  display: flex;
+  justify-content: center; /* Centers the menu */
+}
+
+.nav-menu li {
+  margin: 0 20px;
+  
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: white;
+  padding: 12px 30px;
+  background-color:#ff453a;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+nav-menu a:hover{
+background-color: #ff453a;
+}
+
+.entry-form, .analytics, .mood-advice {
+  margin: 2rem auto;
+  padding: 1rem;
+  max-width: 1200px;
+  background-color: white;
+  box-shadow: 0px 4px 10px rgba(42, 27, 27, 0.1);
+}
+
+h2 {
+  color: #333;
+}
+
+label, input, textarea, select {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+button {
+  background-color: #ff453a;
+  color: white;
+  padding: 0.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ff453a;
+}
+ 
+#sicon{
+  height: 14.7px;
+  width: 14.7px;
+ padding-left: 8px;
+ position: relative;
+ left: 8px;
+ top: 36px;
+ 
+}
+
+#search{
+border-style: none;
+border-radius: 4px;
+width: 250px;
+height: 40px;
+background-color: #f5f5f6;
+padding-left: 50px;
+}
+
+#searchbar{
+padding-left: 5px;
+}
+
+footer {
+background-color: #333;
+color: white;
+text-align: center;
+padding: 1rem;
+
+
+}
+
+footer a {
+color: #ff6f61;
+text-decoration: none;
+}
+
+footer a:hover {
+text-decoration: underline;
+}
